@@ -1,12 +1,8 @@
 # Uncertainty Quantification for Sweet Pepper Semantic Segmentation
 
-How far can you trust a segmentation network's confidence? I trained a **U-Net (ResNet-50 encoder)** to segment sweet peppers by ripeness in greenhouse images. On top of it I implemented and compared **5 uncertainty quantification (UQ) methods**, measuring how well each one is calibrated and whether its uncertainty points at the pixels the model gets wrong.
+How far can you trust a segmentation network's confidence? We trained a **U-Net (ResNet-50 encoder)** to segment sweet peppers by ripeness in greenhouse images. On top of it we implemented and compared **5 uncertainty quantification (UQ) methods**, measuring how well each one is calibrated and whether its uncertainty points at the pixels the model gets wrong.
 
 Research project at the **University of Bonn** (M.Sc. Robotics), using the [BUP20 Sweet Pepper Dataset](https://agrobotics.uni-bonn.de/sweet_pepper_dataset/index.html).
-
-![Uncertainty example](docs/slides/05_msp_findings.jpg)
-
----
 
 ## Key results (eval split, 93 images)
 
@@ -26,6 +22,12 @@ Research project at the **University of Bonn** (M.Sc. Robotics), using the [BUP2
 - **TTA** needs no retraining and was the best detector of errors over the whole image (**AUROC 0.954**).
 - **Temperature Scaling** is the cheapest fix: one scalar cut foreground ECE by **15 %** without changing a single prediction.
 - Across all methods, uncertainty concentrates on **pepper boundaries and occlusions**, which is where the errors are.
+
+---
+
+## Example output
+
+![Uncertainty example](docs/slides/05_msp_findings.jpg)
 
 ---
 
@@ -169,11 +171,16 @@ On a SLURM cluster, submit the matching script from the repo root: `sbatch scrip
 
 Model weights (`*.pth`, ~180 MB each) are not stored in the repo.
 
-## Author
+## Team
 
-**Samrina Sheriff** · M.Sc. Robotics, University of Bonn · [LinkedIn](https://www.linkedin.com/in/samrina-sheriff-1ba649202)
+| Role | Name |
+|---|---|
+| Team | **Samrina Sheriff**, Pratik Luitel, Zwanish, Sukruta, Lohit |
+| Supervisor | Mohammed Farag |
 
-Dataset: BUP20, Agricultural Robotics & Engineering, University of Bonn.
+**My part (Samrina):** segmentation masks and U-Net (ResNet) for semantic segmentation; Mask R-CNN and YOLO for instance segmentation; UQ methods: softmax (MSP), temperature scaling, TTA, Laplace approximation, deep ensembles, MC dropout.
+
+University of Bonn, M.Sc. Robotics · Dataset: BUP20, Agricultural Robotics & Engineering, University of Bonn.
 
 ## References
 - Ronneberger et al., *U-Net: Convolutional Networks for Biomedical Image Segmentation*, MICCAI 2015.
