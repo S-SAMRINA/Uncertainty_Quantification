@@ -1,6 +1,42 @@
-# Uncertainty Quantification for Sweet Pepper Semantic Segmentation
+<p align="center"><img src="docs/showcase/hero_2.png" width="100%" alt="Can a model tell when it is wrong? Uncertainty quantification for sweet pepper segmentation" /></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/PyTorch-U--Net_ResNet--50-6A1B9A?style=flat&logo=pytorch&logoColor=white" />
+<img src="https://img.shields.io/badge/Dataset-BUP20_sweet_peppers-8E24AA?style=flat" />
+<img src="https://img.shields.io/badge/UQ-MSP_·_TS_·_TTA_·_Ensembles_·_EDL-AB47BC?style=flat" />
+<img src="https://img.shields.io/badge/Metrics-ECE_·_Brier_·_AUROC-C2185B?style=flat" />
+<img src="https://img.shields.io/badge/Compute-SLURM_GPU_cluster-E91E63?style=flat" />
+</p>
+
+<p align="center">
+<b>Research project · M.Sc. Robotics · University of Bonn · 2026</b><br/>
+<a href="#key-results-eval-split-93-images">Results</a> · <a href="#2-uncertainty-quantification-methods">Methods</a> · <a href="#repository-structure">Repository</a> · <a href="#getting-started">Getting started</a>
+</p>
 
 How far can you trust a segmentation network's confidence? We trained a **U-Net (ResNet-50 encoder)** to segment sweet peppers by ripeness in greenhouse images. On top of it we implemented and compared **5 uncertainty quantification (UQ) methods**, measuring how well each one is calibrated and whether its uncertainty points at the pixels the model gets wrong.
+
+<img src="docs/showcase/stats_2.png" width="100%" alt="Key numbers" />
+
+## The project in 5 steps
+
+<img src="docs/showcase/pipeline_2.png" width="100%" alt="Pipeline: image, U-Net, segmentation, UQ method, uncertainty map, evaluation" />
+
+### 1 · Train a segmentation model
+<img src="docs/showcase/step1_2.png" width="100%" alt="Image, ground truth, prediction and error map" />
+
+### 2 · Four uncertainty maps
+<img src="docs/showcase/step2_methods.gif" width="100%" alt="MSP, TTA, Deep Ensemble and Evidential uncertainty maps next to the error map" />
+
+### 3 · Calibrate the confidence
+<img src="docs/showcase/step3_2.png" width="100%" alt="Reliability diagram before and after temperature scaling" />
+
+### 4 · Which method wins?
+<img src="docs/showcase/step4.png" width="100%" alt="Comparison of mIoU, ECE and AUROC across methods" />
+
+### 5 · Takeaways
+<img src="docs/showcase/step5_2.png" width="100%" alt="Best model, best uncertainty, no retraining, cheapest fix" />
+
+---
 
 Research project at the **University of Bonn** (M.Sc. Robotics), using the [BUP20 Sweet Pepper Dataset](https://agrobotics.uni-bonn.de/sweet_pepper_dataset/index.html).
 
