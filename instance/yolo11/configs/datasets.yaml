@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# Dataset registry. The model code never hard-codes a dataset:
+#   python scripts/coco_to_yolo.py --dataset <name>     (once, converts labels)
+#   python train_yolo.py           --dataset <name>
+#
+# Input format for every dataset: COCO instance segmentation (one JSON per split).
+# Masks may be RLE or polygons. coco_to_yolo.py turns them into YOLO polygon labels.
+#
+#   classes     : class names in category_id order (category_id 1 = first name)
+#   image_root  : folder the JSON "file_name" values are relative to ("" = absolute paths)
+#   splits      : train / val / test COCO JSON files
+#                 test = the split you REPORT numbers on (hand-labelled if possible)
+#
+# Relative paths are relative to this project folder. ${VARS} and ~ are expanded.
+# ---------------------------------------------------------------------------
+
+# Synthetic "peppers" from scripts/make_dummy_dataset.py - ONLY for testing the pipeline.
+dummy:
+  classes: [red, yellow, green, mixed_red, mixed_yellow]
+  image_root: data/dummy/images
+  splits:
+    train: data/dummy/annotations_train.json
+    val:   data/dummy/annotations_val.json
+    test:  data/dummy/annotations_test.json
+
+# BUP-ST20 (doi:10.60507/FK2/NUMVO1) - candidate dataset. COCO JSONs from scripts/convert_to_coco.py.
+# train/val = weak labels, test = hand-labelled eval split (seq 400-475).
+bupst20:
+  classes: [red, yellow, green, mixed_red, mixed_yellow]
+  image_root: ""
+  splits:
+    train: data/coco/annotations_train.json
+    val:   data/coco/annotations_valid.json
+    test:  data/coco/annotations_eval.json
+
+# Template for the real dataset once you have it - copy, rename, fill in.
+# my_dataset:
+#   classes: [class_a, class_b]
+#   image_root: ${HOME}/datasets/my_dataset/images
+#   splits:
+#     train: ${HOME}/datasets/my_dataset/train.json
+#     val:   ${HOME}/datasets/my_dataset/val.json
+#     test:  ${HOME}/datasets/my_dataset/test.json

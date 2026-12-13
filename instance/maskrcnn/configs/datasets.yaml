@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# One entry per dataset. The model code never hard-codes a dataset:
+#   python train_maskrcnn.py --dataset <name>
+#
+# Every dataset must be in COCO instance-segmentation format (one JSON per split).
+# To add a new dataset: write a converter to COCO JSON, then add an entry here.
+#
+#   classes     : list of class names, in category_id order (id 1 = first name)
+#   image_root  : folder that the JSON "file_name" values are relative to
+#                 ("" if file_name is already an absolute path)
+#   splits      : train / val / test JSON files
+#                 test = the split you REPORT numbers on (hand-labelled if possible)
+#
+# Relative paths are relative to this project folder. ${VARS} are expanded.
+# ---------------------------------------------------------------------------
+
+# Tiny synthetic dataset, made by scripts/make_dummy_dataset.py.
+# Only for checking that the pipeline runs end-to-end. Numbers mean nothing.
+dummy:
+  classes: [red, yellow, green, mixed_red, mixed_yellow]
+  image_root: data/dummy/images
+  splits:
+    train: data/dummy/annotations_train.json
+    val:   data/dummy/annotations_val.json
+    test:  data/dummy/annotations_test.json
+
+# BUP-ST20 (doi:10.60507/FK2/NUMVO1). Made by scripts/convert_to_coco.py.
+# train/val = weak PAg-NeRF labels, test = hand-labelled eval split (seq 400-475).
+bupst20:
+  classes: [red, yellow, green, mixed_red, mixed_yellow]
+  image_root: ""                       # file_name in these JSONs is absolute
+  splits:
+    train: data/coco/annotations_train.json
+    val:   data/coco/annotations_valid.json
+    test:  data/coco/annotations_eval.json
+
+# Template for any other dataset (e.g. BUP20, or a UAV dataset) - copy, rename, fill in.
+# my_dataset:
+#   classes: [class_a, class_b]
+#   image_root: ${HOME}/datasets/my_dataset/images
+#   splits:
+#     train: ${HOME}/datasets/my_dataset/train.json
+#     val:   ${HOME}/datasets/my_dataset/val.json
+#     test:  ${HOME}/datasets/my_dataset/test.json

@@ -1,0 +1,9 @@
+{
+  "n_instances": 2632,
+  "temperature": 1.71,
+  "ece_before": 0.19078073036888088,
+  "ece_after": 0.15748707713553828,
+  "mean_conf_raw": 0.7226956239859021,
+  "mean_conf_scaled": 0.6760924232069901,
+  "accuracy": 0.5319148936170213
+}

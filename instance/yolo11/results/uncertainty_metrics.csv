@@ -1,0 +1,16 @@
+,value
+predictions,2138
+correct,1400
+wrong,738
+"  - right pepper, wrong class",82
+  - no pepper there (FP),656
+real peppers missed (FN),478 / 1960
+instance accuracy,0.655
+mean confidence,0.658
+ECE  (lower better),0.0643
+Brier (lower better),0.152
+AUROC (higher better),0.8478
+AUPR errors (higher better),0.7168
+mean conf: correct,0.751
+mean conf: wrong,0.481
+ms / image,79.7

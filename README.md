@@ -140,6 +140,8 @@ Instance segmentation gives every pepper its own mask and score, so uncertainty 
 
 Both YOLO models beat Mask R-CNN on mAP and F1 and are about 3× better calibrated. Mask R-CNN separates right from wrong predictions best (AUROC). YOLO11m is the most accurate; YOLO11s is the fastest.
 
+Code: [`instance/maskrcnn/`](instance/maskrcnn) (detectron2) · [`instance/yolo11/`](instance/yolo11) (Ultralytics) · metrics script and CSVs in [`instance/yolo11/results/`](instance/yolo11/results)
+
 <details>
 <summary><b>YOLO11s per-class results and instance-level calibration</b></summary>
 
@@ -245,7 +247,7 @@ MC Dropout was also applied to the **instance** model, where each pepper's mask 
 
 <img src="docs/showcase/v2_step_instance_uq.png" width="800">
 
-`src/mc_dropout.py`
+`src/mc_dropout.py` (semantic) · [`instance/uq/uq_methods/mc_dropout.py`](instance/uq/uq_methods/mc_dropout.py) (instance)
 
 ### 6. Evidential Deep Learning
 The network outputs **evidence** for a Dirichlet distribution instead of softmax probabilities. It is trained with an evidential loss plus a KL regulariser towards the uniform Dirichlet, so it can say "I don't know" in a single forward pass. Uncertainty = K / Σα.
@@ -275,6 +277,8 @@ The same ideas applied **per pepper** on the Mask R-CNN (ResNet-50 FPN, detectro
 | TTA, MC Dropout | Several passes per image; each pepper's mask and score vary between passes (see figure above) |
 
 <img src="docs/showcase/v2_instance_calib.png" width="800">
+
+Code: [`instance/uq/uq_methods/`](instance/uq/uq_methods) (`temperature_scaling.py`, `selective_prediction.py`, `tta.py`, `mc_dropout.py`) · results: [`instance/uq/output/`](instance/uq/output)
 
 ## Evaluation metrics
 
@@ -349,6 +353,13 @@ Uncertainty_Quantification/
 │   ├── evidential_eval.py      #       evidential uncertainty evaluation
 │   └── mc_dropout.py           # UQ: MC Dropout + shared ECE / Brier / AUROC helpers
 ├── scripts/slurm/              # SLURM batch jobs for every step
+├── instance/                   # instance segmentation (per pepper)
+│   ├── maskrcnn/               # Mask R-CNN (detectron2): train, evaluate, visualise, SLURM
+│   ├── yolo11/                 # YOLO11-seg (Ultralytics): COCO→YOLO, train, evaluate, SLURM
+│   │   └── results/            # metrics script, notebook, per-class and calibration CSVs
+│   └── uq/                     # per-pepper UQ on Mask R-CNN
+│       ├── uq_methods/         # temperature scaling, selective prediction, TTA, MC Dropout, calibration
+│       └── output/             # temperature-scaling and selective-prediction results
 ├── results/
 │   ├── metrics/                # JSON + text reports for every method
 │   ├── training_history/       # per-epoch loss / accuracy / mIoU
@@ -395,6 +406,26 @@ python src/deep_ensemble_eval.py            # Deep Ensemble      → output/deep
 python src/evidential_train.py && python src/evidential_eval.py      # EDL → output/evidential/
 ```
 On a SLURM cluster, submit the matching script from the repo root: `sbatch scripts/slurm/<name>_job.sh`.
+
+**Instance segmentation and per-pepper UQ**
+```bash
+# YOLO11-seg (see instance/yolo11/README.md)
+cd instance/yolo11
+python scripts/coco_to_yolo.py --dataset <name>          # COCO JSON → YOLO labels
+DATASET=<name> sbatch slurm/train.slurm                  # yolo11s-seg
+DATASET=<name> MODEL=yolo11m-seg.pt sbatch slurm/train.slurm
+
+# Mask R-CNN (see instance/maskrcnn/README.md)
+cd instance/maskrcnn && sbatch slurm/train.slurm
+
+# Per-pepper UQ on Mask R-CNN (run from instance/uq/)
+cd instance/uq && export PYTHONPATH=.
+python uq_methods/extract_instance_confidence.py         # score + match per pepper → output/instance_calibration_data.json
+D=output/instance_calibration_data.json
+python uq_methods/temperature_scaling.py  --data $D --out output/temperature_scaling_results.json --plot output/temperature_scaling_reliability.png
+python uq_methods/selective_prediction.py --data $D --out output/selective_prediction_results.json --plot output/selective_prediction_curve.png
+python uq_methods/tta.py && python uq_methods/mc_dropout.py
+```
 
 Model weights (`*.pth`, ~180 MB each) are not stored in the repo.
 
